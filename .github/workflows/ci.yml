@@ -8,7 +8,9 @@ on:
 
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    # Keep the Python 3.9 compatibility lane on a runner image that still
+    # provides the setup-python toolchain for that supported version.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9", "3.12"]
